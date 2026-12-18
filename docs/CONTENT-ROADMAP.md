@@ -34,6 +34,8 @@ Existing English coverage: ATS formatting, resume design/photos, employment gaps
 
 ### 3. Why Your Resume Is Not Getting Interviews in Canada: A Practical Review
 
+Review update (2026-12-18): the approved positioning article is approved for publication at `/qualified-but-not-getting-interviews.html`, with a supplied anonymous client case. It covers the pre-interview positioning intent. Do not create the proposed `/resume-not-getting-interviews-canada.html` as a competing general article. Publication approved for 2026-12-18.
+
 - Intent: troubleshoot low response without assuming the resume is the only cause.
 - Keyword theme: resume not getting interviews Canada; job applications no response.
 - Proposed URL: `/resume-not-getting-interviews-canada.html`.
