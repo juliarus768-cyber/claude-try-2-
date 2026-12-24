@@ -32,7 +32,7 @@
   </url>
   <url>
     <loc>https://hiremenowresumes.ca/about.html</loc>
-    <lastmod>2026-10-20</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -44,7 +44,7 @@
   </url>
   <url>
     <loc>https://hiremenowresumes.ca/resources.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -125,4 +125,5 @@
 <url><loc>https://hiremenowresumes.ca/international-work-experience-canadian-resume.html</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://hiremenowresumes.ca/explain-foreign-job-titles-canadian-resume.html</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://hiremenowresumes.ca/qualified-but-not-getting-interviews.html</loc><lastmod>2026-12-18</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://hiremenowresumes.ca/publications/</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>

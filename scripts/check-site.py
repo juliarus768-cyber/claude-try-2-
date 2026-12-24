@@ -33,7 +33,7 @@ class Page(HTMLParser):
         if tag=='script' and self.in_json:
             self.json.append(json.loads(self.current)); self.in_json=False
 
-files=[p for p in [*ROOT.glob('*.html'), *(ROOT/'ru').glob('*.html')] if not p.name.startswith('google')]
+files=[p for p in [*ROOT.glob('*.html'), *(ROOT/'ru').glob('*.html'), *(ROOT/'publications').rglob('*.html')] if not p.name.startswith('google')]
 pages={p.relative_to(ROOT).as_posix():Page(p.read_text(encoding='utf-8')) for p in files}
 for file,p in pages.items():
     assert p.h1==1, (file,'H1 count',p.h1)
@@ -80,3 +80,32 @@ for file in ARTICLES:
     assert not any(b>a+1 for a,b in zip(p.heading_levels,p.heading_levels[1:])), (file,'heading skip')
 print(f'PASS: {len(pages)} pages; internal links/fragments, H1s, metadata, JSON-LD, newcomer hreflang/headings, sitemap XML and destinations')
 print('PASS: two English articles; Article schema, canonical, byline/date, resources/sitemap entries and heading order')
+
+# The publications collection must credit the external publisher and point readers
+# to the original, rather than competing with it as a republished local article.
+publication_file='publications/index.html'
+p=pages[publication_file]
+collection_url=BASE+'/publications/'
+assert p.canonical==[collection_url] and collection_url in locs
+graph=p.json[0]['@graph']
+collection=next(s for s in graph if s['@type']=='CollectionPage')
+items=next(s for s in graph if s['@type']=='ItemList')
+assert collection['mainEntity']['@id']==items['@id']
+assert items['numberOfItems']==len(items['itemListElement'])
+assert [i['position'] for i in items['itemListElement']]==list(range(1,items['numberOfItems']+1))
+source=(ROOT/publication_file).read_text(encoding='utf-8')
+from re import findall
+for entry in items['itemListElement']:
+    article=entry['item']
+    assert urlsplit(article['url']).netloc!='hiremenowresumes.ca'
+    assert article['mainEntityOfPage']==article['url']
+    assert article['publisher']['name'] and article['publisher']['url']
+    if urlsplit(article['url']).netloc=='resumequick.app':
+        assert article['publisher']['name']=='ResumeQuick'
+    assert f'datetime="{article["datePublished"]}"' in source
+    tags=findall(r'<a\b[^>]*>',source)
+    original=next(t for t in tags if 'href="'+article['url']+'"' in t)
+    assert 'target="_blank"' in original and 'noopener' in original
+assert not any(b>a+1 for a,b in zip(p.heading_levels,p.heading_levels[1:]))
+for file in ['about.html','resources.html']: assert '/publications/' in pages[file].links
+print('PASS: publications collection, external attribution, original links, visible/schema dates and discovery paths')
